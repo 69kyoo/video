@@ -1,0 +1,540 @@
+{
+  "title": "THE HEART OF PERFORMANCE",
+  "subtitle": "INSIDE THE ENGINE",
+  "slug": "heart_of_performance",
+  "render": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "scale_percent": 100,
+    "fps": 24,
+    "samples": 10,
+    "motion_blur": true,
+    "deliver_resolution": [
+      1920,
+      1080
+    ]
+  },
+  "car": {
+    "paint_color": [
+      0.3,
+      0.004,
+      0.01
+    ],
+    "root": [
+      0,
+      40,
+      0
+    ],
+    "engine_offset": [
+      1.0,
+      0,
+      0.4
+    ]
+  },
+  "shots": [
+    {
+      "name": "s01_car_reveal",
+      "scene": "car",
+      "frames": 108,
+      "camera": {
+        "fstop": 3.2,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              4.6,
+              -3.3,
+              0.42
+            ],
+            "target": [
+              0.9,
+              0.0,
+              0.5
+            ],
+            "lens": 55
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              3.55,
+              -1.75,
+              0.62
+            ],
+            "target": [
+              1.1,
+              0.0,
+              0.58
+            ],
+            "lens": 55
+          }
+        ]
+      },
+      "lights": {
+        "ramp": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.08,
+            0.05
+          ],
+          [
+            0.45,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "sweep": [
+          [
+            0.0,
+            -3.5
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ]
+      },
+      "engine": {
+        "speed": 240,
+        "theta0": 0
+      },
+      "section": [
+        [
+          0,
+          0.95
+        ]
+      ],
+      "xray": [
+        [
+          0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "s02_hood_xray",
+      "scene": "car",
+      "frames": 96,
+      "camera": {
+        "fstop": 4.0,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              3.3,
+              -1.85,
+              1.7
+            ],
+            "target": [
+              1.05,
+              0.0,
+              0.72
+            ],
+            "lens": 40
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              1.95,
+              -0.95,
+              1.38
+            ],
+            "target": [
+              1.0,
+              0.0,
+              0.66
+            ],
+            "lens": 40
+          }
+        ]
+      },
+      "lights": {
+        "ramp": [
+          [
+            0,
+            1.0
+          ]
+        ],
+        "sweep": [
+          [
+            0.0,
+            3.0
+          ],
+          [
+            1.0,
+            -2.0
+          ]
+        ]
+      },
+      "engine": {
+        "speed": 240,
+        "theta0": 90
+      },
+      "section": [
+        [
+          0,
+          0.95
+        ]
+      ],
+      "xray": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.0
+        ],
+        [
+          0.75,
+          0.82
+        ],
+        [
+          1.0,
+          0.92
+        ]
+      ]
+    },
+    {
+      "name": "s03_cutaway_reveal",
+      "scene": "engine",
+      "frames": 96,
+      "camera": {
+        "fstop": 5.6,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              0.78,
+              -0.72,
+              0.58
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.14
+            ],
+            "lens": 38
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              0.32,
+              -0.86,
+              0.34
+            ],
+            "target": [
+              0.0,
+              0.02,
+              0.13
+            ],
+            "lens": 38
+          }
+        ]
+      },
+      "engine": {
+        "speed": 150,
+        "theta0": 30
+      },
+      "section": [
+        [
+          0.0,
+          0.95
+        ],
+        [
+          0.12,
+          0.95
+        ],
+        [
+          0.78,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "s04_fuel_injection",
+      "scene": "engine",
+      "frames": 96,
+      "camera": {
+        "fstop": 4.5,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              0.02,
+              -0.2,
+              0.262
+            ],
+            "target": [
+              -0.048,
+              0.012,
+              0.212
+            ],
+            "lens": 45
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              -0.012,
+              -0.16,
+              0.25
+            ],
+            "target": [
+              -0.048,
+              0.012,
+              0.21
+            ],
+            "lens": 45
+          }
+        ]
+      },
+      "engine": {
+        "speed": 80,
+        "align": {
+          "cyl": 1,
+          "psi": 372,
+          "t": 0.12
+        }
+      },
+      "section": [
+        [
+          0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "s05_four_stroke",
+      "scene": "engine",
+      "frames": 96,
+      "camera": {
+        "fstop": 4.0,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              -0.3,
+              -0.42,
+              0.2
+            ],
+            "target": [
+              -0.12,
+              0.0,
+              0.13
+            ],
+            "lens": 35
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              0.3,
+              -0.42,
+              0.16
+            ],
+            "target": [
+              0.12,
+              0.0,
+              0.12
+            ],
+            "lens": 35
+          }
+        ]
+      },
+      "engine": {
+        "speed": 330,
+        "theta0": 0
+      },
+      "section": [
+        [
+          0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "s06_valvetrain",
+      "scene": "engine",
+      "frames": 72,
+      "camera": {
+        "fstop": 2.2,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              0.15,
+              -0.13,
+              0.43
+            ],
+            "target": [
+              0.07,
+              0.05,
+              0.335
+            ],
+            "lens": 55
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              0.03,
+              -0.125,
+              0.41
+            ],
+            "target": [
+              0.03,
+              0.05,
+              0.33
+            ],
+            "lens": 55
+          }
+        ]
+      },
+      "engine": {
+        "speed": 200,
+        "theta0": 100
+      },
+      "section": [
+        [
+          0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "s07_hero_title",
+      "scene": "engine",
+      "frames": 132,
+      "camera": {
+        "fstop": 6.3,
+        "keys": [
+          {
+            "t": 0.0,
+            "loc": [
+              0.42,
+              -0.5,
+              0.3
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.13
+            ],
+            "lens": 35
+          },
+          {
+            "t": 1.0,
+            "loc": [
+              0.98,
+              -1.2,
+              0.6
+            ],
+            "target": [
+              -0.05,
+              0.03,
+              0.1
+            ],
+            "lens": 40
+          }
+        ]
+      },
+      "engine": {
+        "speed": 300,
+        "theta0": 0
+      },
+      "section": [
+        [
+          0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "edit": {
+    "transitions": [
+      {
+        "after": "s01_car_reveal",
+        "type": "fade",
+        "frames": 10
+      },
+      {
+        "after": "s02_hood_xray",
+        "type": "fadewhite",
+        "frames": 10
+      },
+      {
+        "after": "s03_cutaway_reveal",
+        "type": "fade",
+        "frames": 8
+      },
+      {
+        "after": "s04_fuel_injection",
+        "type": "fade",
+        "frames": 8
+      },
+      {
+        "after": "s05_four_stroke",
+        "type": "fade",
+        "frames": 8
+      },
+      {
+        "after": "s06_valvetrain",
+        "type": "fade",
+        "frames": 10
+      }
+    ],
+    "fade_in_frames": 12,
+    "fade_out_frames": 18
+  },
+  "overlays": [
+    {
+      "type": "chapter",
+      "text": "CHAPTER 01",
+      "sub": "THE MACHINE",
+      "shot": "s01_car_reveal",
+      "in": 0.9,
+      "out": 3.6
+    },
+    {
+      "type": "callout",
+      "text": "DIRECT INJECTION",
+      "sub": "350 BAR  \u00b7  6-HOLE NOZZLE",
+      "shot": "s04_fuel_injection",
+      "in": 0.5,
+      "out": 3.6
+    },
+    {
+      "type": "strokes",
+      "text": "INTAKE \u00b7 COMPRESSION \u00b7 POWER \u00b7 EXHAUST",
+      "sub": "FOUR-STROKE CYCLE  \u00b7  FIRING ORDER 1-3-4-2",
+      "shot": "s05_four_stroke",
+      "in": 0.3,
+      "out": 3.6
+    },
+    {
+      "type": "callout",
+      "text": "DOHC VALVETRAIN",
+      "sub": "16 VALVES  \u00b7  9.5 MM LIFT",
+      "shot": "s06_valvetrain",
+      "in": 0.3,
+      "out": 2.7
+    },
+    {
+      "type": "title",
+      "text": "THE HEART OF PERFORMANCE",
+      "sub": "INSIDE THE ENGINE",
+      "shot": "s07_hero_title",
+      "in": 1.6,
+      "out": 99
+    }
+  ]
+}

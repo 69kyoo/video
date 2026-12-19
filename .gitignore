@@ -1,0 +1,12 @@
+# heavy, regenerable outputs
+renders/**/*.png
+renders/**/*.tmp.png
+renders/*.log
+exports/*.mov
+exports/work/
+motion/node_modules/
+motion/out/
+audio/work/
+__pycache__/
+*.pyc
+*.blend1

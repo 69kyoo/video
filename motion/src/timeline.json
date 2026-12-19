@@ -1,0 +1,48 @@
+{
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "durationInFrames": 642,
+ "overlays": [
+  {
+   "type": "chapter",
+   "text": "CHAPTER 01",
+   "sub": "THE MACHINE",
+   "from": 22,
+   "to": 86,
+   "index": 0
+  },
+  {
+   "type": "callout",
+   "text": "DIRECT INJECTION",
+   "sub": "350 BAR  \u00b7  6-HOLE NOZZLE",
+   "from": 284,
+   "to": 358,
+   "index": 1
+  },
+  {
+   "type": "strokes",
+   "text": "INTAKE \u00b7 COMPRESSION \u00b7 POWER \u00b7 EXHAUST",
+   "sub": "FOUR-STROKE CYCLE  \u00b7  FIRING ORDER 1-3-4-2",
+   "from": 367,
+   "to": 446,
+   "index": 1
+  },
+  {
+   "type": "callout",
+   "text": "DOHC VALVETRAIN",
+   "sub": "16 VALVES  \u00b7  9.5 MM LIFT",
+   "from": 455,
+   "to": 513,
+   "index": 2
+  },
+  {
+   "type": "title",
+   "text": "THE HEART OF PERFORMANCE",
+   "sub": "INSIDE THE ENGINE",
+   "from": 548,
+   "to": 642,
+   "index": 2
+  }
+ ]
+}
