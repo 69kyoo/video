@@ -41,12 +41,21 @@ def main():
     ap.add_argument("--samples", type=int, default=0)
     ap.add_argument("--out", default="")
     ap.add_argument("--every", type=int, default=1)
+    ap.add_argument("--gpu", default="", help="OPTIX | CUDA | HIP | METAL | ONEAPI (renders on the GPU)")
     args = ap.parse_args([a for a in sys.argv[1:] if a != "--"])
     cfg = TL.load(args.config)
     blend = os.path.join(ROOT, "scenes", cfg["slug"] + ".blend")
     bpy.ops.wm.open_mainfile(filepath=blend)
     scene = bpy.context.scene
     fps = cfg["render"]["fps"]
+    if args.gpu:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = args.gpu.upper()
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = d.type != "CPU"
+            print("[gpu] device", d.name, d.type, "on" if d.use else "off")
+        scene.cycles.device = "GPU"
     if args.scale:
         scene.render.resolution_percentage = args.scale
     if args.samples:
