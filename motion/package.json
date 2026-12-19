@@ -1,13 +1,10 @@
 {
-  "name": "motion",
+  "name": "automotive-motion-overlays",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Overlays out/overlays.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
     "@remotion/cli": "^4.0.550",
@@ -15,5 +12,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.550"
-  }
+  },
+  "private": true
 }

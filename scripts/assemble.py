@@ -41,10 +41,17 @@ def main():
         src = os.path.join(rdir, s["name"])
         frames = sorted(glob.glob(os.path.join(src, "[0-9][0-9][0-9][0-9].png")))
         if len(frames) < s["frames"]:
-            if not args.draft or not frames:
+            if not args.draft:
                 sys.exit(f"shot {s['name']} incomplete: {len(frames)}/{s['frames']} frames")
+            if not frames:  # placeholder so the edit timing stays intact
+                ph = os.path.join(work, "placeholder.png")
+                if not os.path.exists(ph):
+                    rw, rh = cfg["render"]["resolution"]
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                                    f"color=c=0x101010:s={rw}x{rh}", "-frames:v", "1", ph], check=True)
+                frames = [ph]
         lst = os.path.join(work, s["name"] + ".txt")
-        have = {int(os.path.basename(f)[:4]): f for f in frames}
+        have = {int(os.path.basename(f)[:4]): f for f in frames if os.path.basename(f)[:4].isdigit()}
         last = None
         with open(lst, "w") as fh:
             for i in range(s["frames"]):
@@ -58,7 +65,7 @@ def main():
     starts, total = TL.edit_layout(cfg)
     fc = []
     for k, s in enumerate(cfg["shots"]):
-        fc.append(f"[{k}:v]fps={fps},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.45:5:5:0,format=yuv444p,setsar=1,"
+        fc.append(f"[{k}:v]fps={fps},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.45:5:5:0,format=gbrp,setsar=1,"
                   f"trim=end_frame={s['frames']},setpts=PTS-STARTPTS[s{k}]")
     cur = "s0"
     for k in range(1, len(cfg["shots"])):
@@ -73,15 +80,15 @@ def main():
     E = cfg["edit"]
     dur = total / fps
     # grade: bloom (screen-blended blurred highlights), gentle contrast, vignette, fine grain
-    fc.append(f"[{cur}]split[g0][g1];"
+    fc.append(f"[{cur}]format=gbrp,split[g0][g1];"
               f"[g1]curves=all='0/0 0.62/0 1/1',gblur=sigma=28[bl];"
-              f"[g0][bl]blend=all_mode=screen:all_opacity=0.38,"
-              f"eq=contrast=1.04:saturation=1.06:gamma=0.98,"
+              f"[g0][bl]blend=all_mode=screen:all_opacity=0.28,"
+              f"curves=all='0/0 0.25/0.235 0.75/0.77 1/1',"
               f"vignette=angle=0.55:mode=forward,"
-              f"noise=c0s=5:c0f=t+u,"
+              f"noise=alls=3:allf=t+u,"
               f"fade=t=in:st=0:d={E['fade_in_frames'] / fps:.3f},"
               f"fade=t=out:st={dur - E['fade_out_frames'] / fps:.3f}:d={E['fade_out_frames'] / fps:.3f}[graded]")
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-stats"]
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-nostats"]
     for lst in inputs:
         cmd += ["-f", "concat", "-safe", "0", "-i", lst]
     n_in = len(inputs)
@@ -89,7 +96,7 @@ def main():
     last = "graded"
     if not args.no_overlay and os.path.exists(ov):
         cmd += ["-i", ov]
-        fc.append(f"[{n_in}:v]format=yuva444p10le,setpts=PTS-STARTPTS[ov];[graded][ov]overlay=0:0:format=auto[final]")
+        fc.append(f"[{n_in}:v]format=gbrap,setpts=PTS-STARTPTS[ov];[graded][ov]overlay=0:0:format=gbrp[final]")
         last = "final"
         n_in += 1
     audio = os.path.join(ROOT, "audio", slug + "_mix.wav")
@@ -97,8 +104,10 @@ def main():
     fc.append(f"[{n_in}:a]atrim=0:{dur:.3f},afade=t=out:st={dur - 1.2:.3f}:d=1.2,"
               f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]")
     out = os.path.join(ROOT, "exports", f"{slug}{'_draft' if args.draft else ''}.mp4")
-    cmd += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high",
+    fc.append(f"[{last}]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[vout]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-map", "[aout]",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+            "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-profile:v", "high",
             "-r", str(fps), "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-t", f"{dur:.3f}", out]
     run(cmd)
     print("[assemble] wrote", out)
